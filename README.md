@@ -17,4 +17,6 @@ To use, just install a UserCSS browser extension, I use [Stylus for Chrome](http
 
 There are however plenty of options, depending upon your browser, but I've found this one to be the best for my purposes.
 
+If you have appreciated this, or any of the free software that I have written and continue to write, please consider [buying me a coffee](https://buymeacoffee.com/ajcrowley)☕. It's never expected, and always appreciated.
+
 Enjoy!
