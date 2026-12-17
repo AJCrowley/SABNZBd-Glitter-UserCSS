@@ -134,7 +134,7 @@
         html:not([data-color-scheme="light" i]) {
             nav .btn {
                 background-color: #323232;
-                border-color: #444 !important;
+                border-color: #666 !important;
             }
         }
     }
