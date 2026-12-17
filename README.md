@@ -6,7 +6,7 @@ CSS &copy; 2017-2023 [Kris McCann](https://github.com/AJCrowley)
 
 Some simple CSS enhancements for SABnzbd's Glitter skin (night version). Please make sure that in your config, under General, that the ```Glitter - Night``` skin is selected.
 
-This is somewhat a work in progress, so please check back regularly for updates to make sure you're running the best version of the CSS.
+This is something that has to be periodically updated to keep up with SABnzbd version changes, so if a new version comes out and something doesn't look quite right, check back here for a fix within the day.
 
 To use, just install a UserCSS browser extension, I use [Stylus for Chrome](https://chrome.google.com/webstore/detail/stylus/clngdbkpkpeebahjckkjfobafhncgmne), as it allows you to define different CSS adaptions by URL, so these mods won't be applied to all servers on your localhost. To limit the mods to SABnzbd, just uncomment the line specifying the URL to watch (and matching bracket on the last line), make sure to modify the filter to match your SABNZBd location:
 ```css
