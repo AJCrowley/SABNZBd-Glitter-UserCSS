@@ -8,7 +8,7 @@
 /*@-moz-document url-prefix("http://127.0.0.1:6060/sabnzbd/") {*/
     /* Note: Make sure that the selected theme in SABNZBd is Glitter - Night for this CSS to work */
     /* Note: Make sure that the selected theme in SABNZBd is Glitter - Night for this CSS to work */
-    :root {
+        :root {
         --border-radius: 12px;
         --color-gold: #ffca28;
         --color-orange: #ff4a20;
@@ -130,6 +130,15 @@
         border-top-color: var(--dark-color) !important;
     }
 
+    @media (prefers-color-scheme: dark) {
+        html:not([data-color-scheme="light" i]) {
+            nav .btn {
+                background-color: #323232;
+                border-color: #444 !important;
+            }
+        }
+    }
+
     h2 {
         font-size: 1.5em;
     }
@@ -144,6 +153,7 @@
         border-color: var(--mid-color) !important;
         border-radius: var(--border-radius) !important;
         border-style: solid;
+        border-width: 1px;
         color: var(--light-color);
     }
 
