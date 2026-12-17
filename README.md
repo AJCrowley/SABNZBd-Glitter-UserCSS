@@ -1,5 +1,7 @@
 # SABnzbd Glitter - Night UserCSS Script
 
+<img width="2436" height="1379" alt="sab-theme" src="https://github.com/user-attachments/assets/9668924b-12b0-4d30-9363-cb423104ee37" />
+
 CSS &copy; 2017-2023 [Kris McCann](https://github.com/AJCrowley)
 
 Some simple CSS enhancements for SABnzbd's Glitter skin (night version). Please make sure that in your config, under General, that the ```Glitter - Night``` skin is selected.
