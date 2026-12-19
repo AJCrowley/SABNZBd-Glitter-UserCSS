@@ -17,7 +17,7 @@
     /* Page background colour (body is rgb(0,0,0)); fills behind the navbar and starts the fade */
     --page-background: #000;
     /* Height of the fade below the navbar (it overlaps the content, as the natural gap is only 2px) */
-    --nav-fade-height: 16px;
+    --nav-fade-height: 14px;
 }
 
 body {
