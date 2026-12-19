@@ -107,6 +107,14 @@ table > tbody > tr:last-child > td:last-child {
     border-radius: 0 0 var(--border-radius) 0 !important;
 }
 
+ul.pagination > li:first-child > a {
+    border-radius: var(--border-radius) 0 0 var(--border-radius) !important;
+}
+
+ul.pagination > li:last-child > a {
+    border-radius: 0 var(--border-radius) var(--border-radius) 0 !important;
+}
+
 .btn-group > .btn:first-child:not(:last-child):not(.dropdown-toggle),
 .pagination > li:first-child > span,
 table > tbody > tr:only-child > td:first-child,
@@ -118,7 +126,7 @@ table > tbody > tr:only-child > td:first-child,
 .pagination > li:last-child > span,
 table > tbody > tr:only-child > td:last-child,
 #queue-messages .table-messages-remove {
-    border-radius: 0 var(--border-radius) var(--border-radius) 0 !important;
+    border-radius: 0 20px 20px 0 !important;
 }
 
 table.queue-table tr:nth-child(even),
