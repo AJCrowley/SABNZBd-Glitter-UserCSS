@@ -1,188 +1,224 @@
-/* ==UserStyle==
-@name           SABNZBd Glitter Mode Night Enhanced
-@namespace      https://github.com/AJCrowley/SABNZBd-Glitter-Night-UserCSS
-@version        1.1.0
-@description    Enhancements for SABNZBd Glitter Mode Night Theme
-@author         Kris McCann
-==/UserStyle== */
-/*@-moz-document url-prefix("http://127.0.0.1:6060/sabnzbd/") {*/
-    /* Note: Make sure that the selected theme in SABNZBd is Glitter - Night for this CSS to work */
-    /* Note: Make sure that the selected theme in SABNZBd is Glitter - Night for this CSS to work */
-        :root {
-        --border-radius: 12px;
-        --color-gold: #ffca28;
-        --color-orange: #ff4a20;
-        --dark-color: #333;
-        --light-color: #bbb;
-        --mid-color: #666;
-        --history-color: #ccc;
-        --odd-gradient: linear-gradient(90deg, #333 0%, #555 90%);
-        --even-gradient: linear-gradient(270deg, #333 0%, #555 90%);
-        --vertical-gradient: linear-gradient(0deg, var(--mid-color), var(--dark-color));
-    }
+:root {
+    --border-radius: 12px;
+    --color-gold: #ffca28;
+    --color-orange: #ff4a20;
+    --dark-color: #333;
+    --light-color: #bbb;
+    --mid-color: #666;
+    --history-color: #ccc;
+    --odd-gradient: linear-gradient(90deg, #333 0%, #555 90%);
+    --even-gradient: linear-gradient(270deg, #333 0%, #555 90%);
+    --vertical-gradient: linear-gradient(0deg, var(--mid-color), var(--dark-color));
+    --vertical-gradient-inverse: linear-gradient(0deg, var(--dark-color), var(--mid-color));
+    --button-background: #323232;
+    --button-border: #666 !important;
+    /* Navbar position: 'sticky' = stays at top when scrolling, 'static' = scrolls away normally */
+    --nav-position: sticky;
+    /* Page background colour (body is rgb(0,0,0)); fills behind the navbar and starts the fade */
+    --page-background: #000;
+    /* Height of the fade below the navbar (it overlaps the content, as the natural gap is only 2px) */
+    --nav-fade-height: 20px;
+}
 
-    body {
-        font-size: 16px;
-    }
+body {
+    font-size: 16px;
+}
 
-    .container {
-        width: 95%;
-    }
-    
-    .ui-slider,
-    .ui-slider-range,
-    .ui-slider-handle,
-    .multioperations-selector,
-    .form-control:not(input[name='nzbURL']),
-    table,
-    tbody,
-    tr,
-    tbody.no-downloads > tr > td:only-child,
-    tbody.no-downloads,
-    table.queue-table > tbody.no-downloads > tr:only-child > td,
-    table.queue-table tr:first-child,
-    #queue-messages .label,
-    .peity {
-        border-radius: var(--border-radius) !important;
-    }
+.container {
+    width: 95%;
+}
 
-    .main-navbar {
-        border-radius: var(--border-radius) !important;
-    }
+div.container.main-navbar {
+    position: var(--nav-position);
+    top: 0;
+    /* the 1em gap above the navbar is padding instead of margin, so it stays (as solid background) when stuck */
+    margin-top: 0;
+    padding-top: 1em;
+    z-index: 1030;
+    background: var(--page-background); /* solid, so content never shows behind the radiused corners */
+    /* extend the solid band to the full page width, but only over the navbar's own height */
+    box-shadow: -90vw 0 0 0 var(--page-background), 90vw 0 0 0 var(--page-background);
+}
 
-    .main-content {
-        border-radius: 0 0 var(--border-radius) var(--border-radius) !important;
-    }
-    
-    table > tbody > tr:first-child > td:first-child {
-        border-radius: var(--border-radius) 0 0 0 !important;
-    }
+div.navbar-collapse {
+    background: var(--vertical-gradient-inverse);
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
 
-    table > tbody > tr:first-child > td:last-child {
-        border-radius: 0 var(--border-radius) 0 0 !important;
-    }
+nav.main-navbar {
+    border: 1px solid var(--light-color);
+    border-radius: var(--border-radius);
+    display: flow-root; /* contains floats so the clearfix ::after below can be repurposed */
+}
 
-    table > tbody > tr:last-child > td:first-child {
-        border-radius: 0 0 0 var(--border-radius) !important;
-    }
+/* Black-to-transparent fade filling the gap below the navbar */
+nav.main-navbar::after {
+    content: "";
+    display: block; /* override the clearfix display:table, which would collapse to zero width */
+    position: absolute;
+    top: calc(100% + 1px); /* just below the 1px border */
+    left: -1px; /* extend over the nav's 1px side borders so content borders don't show at the ends */
+    right: -1px;
+    height: var(--nav-fade-height);
+    background: linear-gradient(to bottom, var(--page-background), transparent);
+    pointer-events: none;
+    clear: none;
+}
 
-    table > tbody > tr:last-child > td:last-child {
-        border-radius: 0 0 var(--border-radius) 0 !important;
-    }
+.ui-slider,
+.ui-slider-range,
+.ui-slider-handle,
+.multioperations-selector,
+.form-control:not(input[name='nzbURL']),
+table,
+tbody,
+tr,
+tbody.no-downloads > tr > td:only-child,
+tbody.no-downloads,
+table.queue-table > tbody.no-downloads > tr:only-child > td,
+table.queue-table tr:first-child,
+#queue-messages .label,
+.peity {
+    border-radius: var(--border-radius) !important;
+}
 
-    .btn-group > .btn:first-child:not(:last-child):not(.dropdown-toggle),
-    .pagination > li:first-child > span,
-    table > tbody > tr:only-child > td:first-child,
-    #queue-messages table tbody td:only-child {
-        border-radius: var(--border-radius) 0 0 var(--border-radius) !important;
-    }
+.main-navbar {
+    border-radius: var(--border-radius) !important;
+}
 
-    .btn-group > .btn + .dropdown-toggle,
-    .pagination > li:last-child > span,
-    table > tbody > tr:only-child > td:last-child,
-    #queue-messages .table-messages-remove {
-        border-radius: 0 var(--border-radius) var(--border-radius) 0 !important;
-    }
+.main-content {
+    border-radius: 0 0 var(--border-radius) var(--border-radius) !important;
+}
 
-    table.queue-table tr:nth-child(even),
-    table.history-table tr:nth-child(odd) {
-        background: var(--odd-gradient);
-    }
+table > tbody > tr:first-child > td:first-child {
+    border-radius: var(--border-radius) 0 0 0 !important;
+}
 
-    table.queue-table tr:nth-child(odd),
-    table.history-table tr:nth-child(even) {
-        background: var(--even-gradient);
-    }
+table > tbody > tr:first-child > td:last-child {
+    border-radius: 0 var(--border-radius) 0 0 !important;
+}
 
-    table.queue-table > tbody.no-downloads > tr:only-child {
-        background: var(--vertical-gradient);
-    }
-    
-    table.queue-table > tbody > tr.queue-item {
-        white-space: nowrap;
-    }
+table > tbody > tr:last-child > td:first-child {
+    border-radius: 0 0 0 var(--border-radius) !important;
+}
 
-    .ui-slider-range {
-        background-color: var(--color-gold) !important;
-    }
-    
-   .ui-slider {
-        background-color: var(--dark-color) !important;
-    }
-    
-    .ui-slider-handle {
-        background-color: var(--light-color) !important;
-    }
+table > tbody > tr:last-child > td:last-child {
+    border-radius: 0 0 var(--border-radius) 0 !important;
+}
 
-    .history td {
-        color: var(--history-color) !important;
-    }
-    
-    .glyphicon-link {
-        color: var(--light-color);
-    }
+.btn-group > .btn:first-child:not(:last-child):not(.dropdown-toggle),
+.pagination > li:first-child > span,
+table > tbody > tr:only-child > td:first-child,
+#queue-messages table tbody td:only-child {
+    border-radius: var(--border-radius) 0 0 var(--border-radius) !important;
+}
 
-    .btn-group .caret {
-        border-top-color: var(--light-color) !important;
-    }
-    
-    .btn-group.open .caret {
-        border-top-color: var(--dark-color) !important;
-    }
+.btn-group > .btn + .dropdown-toggle,
+.pagination > li:last-child > span,
+table > tbody > tr:only-child > td:last-child,
+#queue-messages .table-messages-remove {
+    border-radius: 0 var(--border-radius) var(--border-radius) 0 !important;
+}
 
-    @media (prefers-color-scheme: dark) {
-        html:not([data-color-scheme="light" i]) {
-            nav .btn {
-                background-color: #323232;
-                border-color: #666 !important;
-            }
+table.queue-table tr:nth-child(even),
+table.history-table tr:nth-child(odd) {
+    background: var(--odd-gradient);
+}
+
+table.queue-table tr:nth-child(odd),
+table.history-table tr:nth-child(even) {
+    background: var(--even-gradient);
+}
+
+table.queue-table > tbody.no-downloads > tr:only-child {
+    background: var(--vertical-gradient);
+}
+
+table.queue-table > tbody > tr.queue-item {
+    white-space: nowrap;
+}
+
+.ui-slider-range {
+    background-color: var(--color-gold) !important;
+}
+
+.ui-slider {
+    background-color: var(--dark-color) !important;
+}
+
+.ui-slider-handle {
+    background-color: var(--light-color) !important;
+}
+
+.history td {
+    color: var(--history-color) !important;
+}
+
+.glyphicon-link {
+    color: var(--light-color);
+}
+
+.btn-group .caret {
+    border-top-color: var(--light-color) !important;
+}
+
+.btn-group.open .caret {
+    border-top-color: var(--dark-color) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-color-scheme="light" i]) {
+        nav .btn {
+            background-color: var(--button-background);
+            border-color: var(--button-border) !important;
         }
     }
+}
 
-    h2 {
-        font-size: 1.5em;
-    }
+h2 {
+    font-size: 1.5em;
+}
 
-    .table > tbody > tr > td {
-        padding: 5px;
-    }
-    
-    .peity,
-    .btn-group > .btn {
-        background-color: var(--dark-color);
-        border-color: var(--mid-color) !important;
-        border-radius: var(--border-radius) !important;
-        border-style: solid;
-        border-width: 1px;
-        color: var(--light-color);
-    }
+.table > tbody > tr > td {
+    padding: 5px;
+}
 
-    .peity > polygon {
-        fill: var(--color-gold) !important;
-    }
+.peity,
+.btn-group > .btn {
+    background-color: var(--dark-color);
+    border-color: var(--mid-color) !important;
+    border-radius: var(--border-radius) !important;
+    border-style: solid;
+    border-width: 1px;
+    color: var(--light-color);
+}
 
-    .peity > polyline {
-        stroke: var(--color-orange) !important;
-        stroke-width: 1px;
-    }
+.peity > polygon {
+    fill: var(--color-gold) !important;
+}
 
-    .progress {
-        border-radius: var(--border-radius) !important;
-        overflow: hidden;
-    }
-    
-    .col-sm-6 {
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-    
-    .progress-bar-info {
-        background-color: var(--color-gold) !important;
-        border-right: 1px solid var(--color-orange) !important;
-        border-radius: var(--border-radius) 0 0 var(--border-radius) !important;
-    }
+.peity > polyline {
+    stroke: var(--color-orange) !important;
+    stroke-width: 1px;
+}
 
-    .table {
-        border-collapse: separate !important;
-    }
-/*}*/
+.progress {
+    border-radius: var(--border-radius) !important;
+    overflow: hidden;
+}
+
+.col-sm-6 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.progress-bar-info {
+    background-color: var(--color-gold) !important;
+    border-right: 1px solid var(--color-orange) !important;
+    border-radius: var(--border-radius) 0 0 var(--border-radius) !important;
+}
+
+.table {
+    border-collapse: separate !important;
+}
