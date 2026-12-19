@@ -91,6 +91,11 @@ table.queue-table tr:first-child,
     border-radius: 0 0 var(--border-radius) var(--border-radius) !important;
 }
 
+.max-speed-input {
+    border-radius: var(--border-radius) !important;
+    background: var(--vertical-gradient-inverse);
+}
+
 table > tbody > tr:first-child > td:first-child {
     border-radius: var(--border-radius) 0 0 0 !important;
 }
