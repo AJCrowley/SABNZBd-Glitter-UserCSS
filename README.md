@@ -1,6 +1,6 @@
 # SABnzbd Glitter - Night UserCSS Script
 
-<img width="2436" height="1379" alt="sab-theme" src="https://github.com/user-attachments/assets/9668924b-12b0-4d30-9363-cb423104ee37" />
+<img width="2357" height="1411" alt="preview" src="https://github.com/user-attachments/assets/e12a3544-5891-46b5-b8d7-c755f5b3502b" />
 
 CSS &copy; 2017-2027 [Kris McCann](https://github.com/AJCrowley)
 
